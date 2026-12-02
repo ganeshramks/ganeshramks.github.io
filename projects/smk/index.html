@@ -11,15 +11,15 @@
             font-family: sans-serif;
             display: flex;
             flex-direction: column;
-            align-items: safe center;
-            justify-content: safe center;
-            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
             margin: 0;
             background-color: #000000;
-            overflow: auto;
         }
         .container {
             text-align: center;
+            width: 100%;
         }
         img {
             max-width: 92%;
@@ -44,29 +44,36 @@
         #timer-display { font-size: 1rem; color: #ffcc00; margin-top: 10px; font-family: monospace; height: 1.2rem; }
         .nav-link { margin-top: 20px; display: block; color: #555; text-decoration: none; font-size: 0.8rem; visibility:hidden; }
         .altar {
-            display: grid;
-            grid-template-columns: auto auto auto;
+            display: flex;
             justify-content: center;
-            align-items: center;
-            column-gap: 16px;
+            width: 100%;
+            container-type: inline-size;
+        }
+        .sadhguru-anchor {
+            position: relative;
         }
         .side-photo {
+            position: absolute;
+            bottom: 20px;
             max-width: none;
             width: auto;
             height: auto;
-            margin: 0 0 20px;
-            grid-row: 1;
+            margin: 0;
         }
-        #dhyanalinga-photo { grid-column: 1; }
+        #dhyanalinga-photo { right: calc(100% + 16px); }
+        #devi-photo { left: calc(100% + 16px); }
         #sadhguru-photo {
-            grid-column: 2;
-            grid-row: 1;
+            display: block;
             width: auto;
-            max-width: 92vw;
+            max-width: 92cqw;
             height: auto;
+            margin: 0 0 20px;
         }
-        #devi-photo { grid-column: 3; }
-        .controls { grid-column: 2; grid-row: 2; }
+        .controls-anchor {
+            width: min(802px, 92%);
+            margin-left: auto;
+            margin-right: auto;
+        }
     </style>
 </head>
 <body>
@@ -74,14 +81,18 @@
     <div class="container">
         <!-- Files are in the same folder, so no ../ needed -->
         <div class="altar">
+            <div class="sadhguru-anchor">
             <img id="dhyanalinga-photo" class="side-photo" src="dhyanalinga.png" alt="Dhyanalinga">
             <img id="sadhguru-photo" src="sadhguru.png" alt="Sadhguru Image">
             <img id="devi-photo" class="side-photo" alt="Linga Bhairavi">
+            </div>
             <img src="flame.webp" style="
                 position: absolute;
                 top: 80%;
                 left: 46%;
             ">
+        </div>
+        <div class="controls-anchor">
             <div class="controls" style="width: 70%; position: relative; left: 85%;">
             <button id="startBtn" onclick="startTimer()">▶</button>
             <p id="status"></p>
