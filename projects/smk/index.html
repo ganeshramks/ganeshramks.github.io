@@ -45,25 +45,29 @@
         .nav-link { margin-top: 20px; display: block; color: #555; text-decoration: none; font-size: 0.8rem; visibility:hidden; }
         .altar {
             display: flex;
-            align-items: flex-end;
-            justify-content: safe center;
+            justify-content: center;
             width: 100%;
-            gap: 16px;
+            container-type: inline-size;
+        }
+        .sadhguru-anchor {
+            position: relative;
         }
         .side-photo {
+            position: absolute;
+            bottom: 20px;
             max-width: none;
             width: auto;
             height: auto;
-            margin: 0 0 20px;
-            flex: 0 0 auto;
+            margin: 0;
         }
+        #dhyanalinga-photo { right: calc(100% + 16px); }
+        #devi-photo { left: calc(100% + 16px); }
         #sadhguru-photo {
-            flex: 0 0 auto;
+            display: block;
             width: auto;
-            max-width: 92%;
+            max-width: 92cqw;
             height: auto;
-            margin-left: 0;
-            margin-right: 0;
+            margin: 0 0 20px;
         }
         .controls-anchor {
             width: min(802px, 92%);
@@ -77,9 +81,11 @@
     <div class="container">
         <!-- Files are in the same folder, so no ../ needed -->
         <div class="altar">
+            <div class="sadhguru-anchor">
             <img id="dhyanalinga-photo" class="side-photo" src="dhyanalinga.png" alt="Dhyanalinga">
             <img id="sadhguru-photo" src="sadhguru.png" alt="Sadhguru Image">
             <img id="devi-photo" class="side-photo" alt="Linga Bhairavi">
+            </div>
             <img src="flame.webp" style="
                 position: absolute;
                 top: 80%;
