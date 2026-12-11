@@ -1,17 +1,29 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-TITLE="${1:?Usage: $0 \"PR Title\" \"PR Summary\" <video1.webm> [video2.webm ...]}"
-SUMMARY="${2:?Usage: $0 \"PR Title\" \"PR Summary\" <video1.webm> [video2.webm ...]}"
+TITLE="${1:?Usage: $0 \"PR Title\" \"PR Summary\" [video1.webm ...]}"
+SUMMARY="${2:?Usage: $0 \"PR Title\" \"PR Summary\" [video1.webm ...]}"
 shift 2
 
-if [ "$#" -eq 0 ]; then
-  echo "Error: At least one video file is required." >&2
-  echo "Usage: $0 \"PR Title\" \"PR Summary\" <video1.webm> [video2.webm ...]" >&2
+BASE_REF="origin/main"
+git rev-parse --verify "$BASE_REF" >/dev/null 2>&1 || BASE_REF="main"
+
+UI_PATHSPECS=('*.html' '*.css' '*.js' ':!tests/*' ':!playwright.config.js')
+UI_CHANGED=$(
+  {
+    git diff --name-only "${BASE_REF}...HEAD" -- "${UI_PATHSPECS[@]}" 2>/dev/null || true
+    git diff --name-only HEAD -- "${UI_PATHSPECS[@]}" 2>/dev/null || true
+    git ls-files --others --exclude-standard -- "${UI_PATHSPECS[@]}" 2>/dev/null || true
+  } | sort -u
+)
+
+
+if [[ -n "$UI_CHANGED" && "$#" -eq 0 ]]; then
+  echo "Error: UI files changed ($UI_CHANGED), so at least one .webm video is required." >&2
   exit 1
 fi
 
-# Verify all video files exist before making git changes
+# Verify any passed video files exist before making git changes
 ATTACH_ARGS=()
 for VIDEO in "$@"; do
   if [[ ! -f "$VIDEO" ]]; then
@@ -23,10 +35,12 @@ done
 
 BRANCH=$(git branch --show-current)
 
-# If currently on main/master, auto-create a feat/ branch from the PR title
+# If currently on main/master, auto-create a branch from the PR title
 if [[ "$BRANCH" == "main" || "$BRANCH" == "master" ]]; then
+  PREFIX="chore"
+  [[ -n "$UI_CHANGED" ]] && PREFIX="feat"
   SLUG=$(echo "$TITLE" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-|-$//g' | cut -c1-40)
-  BRANCH="feat/${SLUG}"
+  BRANCH="${PREFIX}/${SLUG}"
   git checkout -b "$BRANCH"
 fi
 
@@ -38,13 +52,14 @@ fi
 
 git push -u origin "$BRANCH"
 
+BODY="## Summary"$'\n'"${SUMMARY}"
+if [ "${#ATTACH_ARGS[@]}" -gt 0 ]; then
+  BODY+=$'\n\n'"## UI Verification Videos"
+fi
+
+
 gh pr create \
   --title "$TITLE" \
-  --body "$(cat <<EOF
-## Summary
-${SUMMARY}
+  --body "$BODY" \
+  ${ATTACH_ARGS[@]+"${ATTACH_ARGS[@]}"}
 
-## UI Verification Videos
-EOF
-)" \
-  "${ATTACH_ARGS[@]}"
