@@ -21,8 +21,10 @@ done through a reusable Playwright test suite — never through ad-hoc scripts.
      (video is recorded for every test — see `playwright.config.js`).
 
 ## Pull Request Workflow
-After `npx playwright test` passes for new feature(s), run `./scripts/create-pr.sh "<PR Title>" "<PR Summary>" <path/to/feature1.webm> [path/to/feature2.webm ...]` (pass ONLY the `.webm` files from `test-results/` for the newly built feature specs, excluding `smoke.spec.js`).
-
+- ** If HTML, CSS, or JS files (`*.html`, `assets/**/*.css`, `assets/**/*.js`) changed:**
+  After `npx playwright test` passes, run `./scripts/create-pr.sh "<PR Title>" "<PR Summary>" <path/to/feature1.webm> [path/to/feature2.webm ...]` (pass ONLY the `.webm` files from `test-results/` for the newly built feature specs, excluding `smoke.spec.js`).
+- **If NO HTML, CSS, or JS files changed** (e.g., `README.md`, `AGENTS.md`, `scripts/`, or config files only):
+  Do NOT run `npx playwright test`. Run `./scripts/create-pr.sh "<PR Title>" "<PR Summary>"` with no video arguments.
 
 
 *(Ignore legacy missing image `404` console messages if any exist, and do not curl `mailto:`, `skype:`, or `facetime-audio:` links.)*
