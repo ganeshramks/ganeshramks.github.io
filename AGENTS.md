@@ -3,6 +3,10 @@
 This is a static HTML/CSS/JS site with no build step. All UI verification is
 done through a reusable Playwright test suite — never through ad-hoc scripts.
 
+## Git Hygiene
+- Before making any edits for a new task, ensure you are on `main` synced with `origin/main` (`git checkout main && git pull --ff-only origin main`) so every PR starts cleanly from the latest code without stale branch conflicts.
+
+
 ## Rules
 
 - **Never write throwaway verification scripts** in `/tmp` or elsewhere. All
