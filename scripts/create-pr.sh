@@ -61,13 +61,15 @@ fi
 
 git push -u origin "$BRANCH"
 
-# If a PR already exists for this branch, add a comment instead of failing
-if gh pr view "$BRANCH" >/dev/null 2>&1; then
+# Check specifically for an OPEN PR on this branch
+OPEN_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+
+if [[ -n "$OPEN_PR" ]]; then
   COMMENT_BODY="## Updated Changes"$'\n'"${SUMMARY}"
   if [ "${#ATTACH_ARGS[@]}" -gt 0 ]; then
     COMMENT_BODY+=$'\n\n'"## Updated UI Verification Videos"
   fi
-  gh pr comment "$BRANCH" \
+  gh pr comment "$OPEN_PR" \
     --body "$COMMENT_BODY" \
     ${ATTACH_ARGS[@]+"${ATTACH_ARGS[@]}"}
 else
@@ -80,3 +82,4 @@ else
     --body "$BODY" \
     ${ATTACH_ARGS[@]+"${ATTACH_ARGS[@]}"}
 fi
+
