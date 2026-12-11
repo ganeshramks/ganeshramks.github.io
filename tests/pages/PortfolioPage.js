@@ -18,6 +18,10 @@ class PortfolioPage {
     this.entrochefCard = page.locator('#entrochef');
     this.entrochefModal = page.locator('#entrochef-modal');
     this.entrochefModalClose = this.entrochefModal.locator('button.close');
+    this.contactSection = page.locator('#contact');
+    this.emailLink = page.locator('a[href="mailto:www.ganeshram@gmail.com"]');
+    this.copyEmailIcon = page.locator('#copy-email');
+    this.copyEmailBadge = page.locator('#copy-email-badge');
   }
 
   /** Navigate to the home page and wait until it has fully loaded. */
@@ -67,6 +71,21 @@ class PortfolioPage {
   /** Current vertical scroll position in pixels. */
   async getScrollY() {
     return this.page.evaluate(() => window.scrollY);
+  }
+
+  /** Scroll the Contact section into view. */
+  async scrollToContact() {
+    await this.contactSection.scrollIntoViewIfNeeded();
+  }
+
+  /** Click the Copy Email icon next to the email address. */
+  async clickCopyEmail() {
+    await this.copyEmailIcon.click();
+  }
+
+  /** Read the current clipboard text. */
+  async getClipboardText() {
+    return this.page.evaluate(() => navigator.clipboard.readText());
   }
 }
 
