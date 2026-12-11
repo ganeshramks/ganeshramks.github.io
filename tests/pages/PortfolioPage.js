@@ -20,7 +20,7 @@ class PortfolioPage {
     this.entrochefModalClose = this.entrochefModal.locator('button.close');
     this.contactSection = page.locator('#contact');
     this.emailLink = page.locator('a[href="mailto:www.ganeshram@gmail.com"]');
-    this.copyEmailButton = page.locator('#copy-email');
+    this.copyEmailIcon = page.locator('#copy-email');
     this.copyEmailBadge = page.locator('#copy-email-badge');
   }
 
@@ -78,9 +78,9 @@ class PortfolioPage {
     await this.contactSection.scrollIntoViewIfNeeded();
   }
 
-  /** Click the Copy Email button next to the email address. */
+  /** Click the Copy Email icon next to the email address. */
   async clickCopyEmail() {
-    await this.copyEmailButton.click();
+    await this.copyEmailIcon.click();
   }
 
   /** Read the current clipboard text. */

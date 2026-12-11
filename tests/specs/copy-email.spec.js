@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { PortfolioPage } = require('../pages/PortfolioPage');
 
-test.describe('Copy Email button', () => {
+test.describe('Copy Email icon', () => {
   test('copies the email address to the clipboard and briefly shows a Copied! badge', async ({ page, context }) => {
     const consoleErrors = [];
     const pageErrors = [];
@@ -20,8 +20,8 @@ test.describe('Copy Email button', () => {
     await portfolio.scrollToContact();
     await page.waitForTimeout(800); // pause for video clarity
 
-    // Button visible, badge hidden initially.
-    await expect(portfolio.copyEmailButton).toBeVisible();
+    // Icon visible, badge hidden initially.
+    await expect(portfolio.copyEmailIcon).toBeVisible();
     await expect(portfolio.copyEmailBadge).toBeHidden();
 
     // Click: email lands on the clipboard and the badge appears.
