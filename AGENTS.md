@@ -21,9 +21,8 @@ done through a reusable Playwright test suite — never through ad-hoc scripts.
      (video is recorded for every test — see `playwright.config.js`).
 
 ## Pull Request Workflow
-After `npx playwright test` passes for new feature(s):
-1. Create a feature branch (`git checkout -b feat/<name>`) and commit code + `tests/`.
-2. Run `./scripts/create-pr.sh "<PR Title>" <path/to/feature1.webm> [path/to/feature2.webm ...]` (pass ONLY the `.webm` files from `test-results/` for the newly built feature specs, excluding `smoke.spec.js`).
+After `npx playwright test` passes for new feature(s), run `./scripts/create-pr.sh "<PR Title>" <path/to/feature1.webm> [path/to/feature2.webm ...]` (pass ONLY the `.webm` files from `test-results/` for the newly built feature specs, excluding `smoke.spec.js`).
+
 
 
 *(Ignore legacy missing image `404` console messages if any exist, and do not curl `mailto:`, `skype:`, or `facetime-audio:` links.)*

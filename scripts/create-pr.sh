@@ -4,6 +4,22 @@ set -euo pipefail
 TITLE="${1:?Usage: $0 \"PR Title\" <video1.webm> [video2.webm ...]}"
 shift
 
+if [ "$#" -eq 0 ]; then
+  echo "Error: At least one video file is required." >&2
+  echo "Usage: $0 \"PR Title\" <video1.webm> [video2.webm ...]" >&2
+  exit 1
+fi
+
+# Verify all video files exist before making git changes
+ATTACH_ARGS=()
+for VIDEO in "$@"; do
+  if [[ ! -f "$VIDEO" ]]; then
+    echo "Error: Video file not found: $VIDEO" >&2
+    exit 1
+  fi
+  ATTACH_ARGS+=(--attach "$VIDEO")
+done
+
 BRANCH=$(git branch --show-current)
 
 # If currently on main/master, auto-create a feat/ branch from the PR title
@@ -19,30 +35,15 @@ if [[ -n "$(git status --porcelain)" ]]; then
   git commit -m "$TITLE"
 fi
 
-REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)
-TS=$(date +%s)
-
 git push -u origin "$BRANCH"
 
-gh release view pr-videos >/dev/null 2>&1 || gh release create pr-videos --title "PR Verification Videos" --notes "Automated Playwright recordings" --prerelease
-
-VIDEO_LINKS=""
-IDX=1
-for VIDEO in "$@"; do
-  DEST="/tmp/${BRANCH//\//-}-${TS}-${IDX}.webm"
-  cp "$VIDEO" "$DEST"
-  gh release upload pr-videos "$DEST" --clobber
-  URL="https://github.com/${REPO}/releases/download/pr-videos/$(basename "$DEST")"
-  VIDEO_LINKS+=$'\n'"### Demo ${IDX}"$'\n'"${URL}"$'\n'
-  rm -f "$DEST"
-  IDX=$((IDX + 1))
-done
-
-gh pr create --title "$TITLE" --body "$(cat <<EOF
+gh pr create \
+  --title "$TITLE" \
+  --body "$(cat <<EOF
 ## Summary
 ${TITLE}
 
 ## UI Verification Videos
-${VIDEO_LINKS}
 EOF
-)"
+)" \
+  "${ATTACH_ARGS[@]}"
