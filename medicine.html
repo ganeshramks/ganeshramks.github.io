@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Color Chronological Medication Labels</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e4e7eb;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        .med-label {
+            width: 440px;
+            border-radius: 20px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+            overflow: hidden;
+            border: 6px solid #111111;
+        }
+        .label-header {
+            padding: 18px;
+            text-align: center;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 30px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-bottom: 4px solid #111111;
+        }
+        .sequence-badge {
+            background-color: #ffffff;
+            color: #111111;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 950;
+            border: 3px solid #111111;
+            box-shadow: none; /* Shadow explicitly removed */
+            text-shadow: none; /* Prevents text-shadow inheritance from the parent header */
+        }
+        .morning-card { background-color: #FFB300; }
+        .afternoon-card { background-color: #E65100; }
+        .evening-card { background-color: #7B1FA2; }
+        .night-card { background-color: #0D1B2A; }
+        .label-body { padding: 22px; }
+        .instruction-section {
+            border: 5px solid #111111;
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        .icon-container {
+            width: 110px;
+            height: 110px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon { width: 100%; height: 100%; }
+        .timing-title-en { font-size: 48px; font-weight: 950; margin: 0; }
+        @media print {
+            body { background-color: #ffffff; padding: 0; }
+            .med-label { page-break-inside: avoid; margin-bottom: 25px; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CARD 1: MORNING BEFORE FOOD -->
+    <div class="med-label morning-card">
+        <div class="label-header">
+            <span class="sequence-badge">1</span>
+            <span>MORNING</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="20" fill="#FFD54F" stroke="#111" stroke-width="3"/>
+                        <path d="M50,10 L50,22 M50,90 L50,78 M10,50 L22,50 M90,50 L78,50 M22,22 L31,31 M78,78 L69,69 M22,78 L31,69 M78,22 L69,31" stroke="#FFB300" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-en" style="color: #E65100;">BEFORE FOOD</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 2: MORNING AFTER FOOD -->
+    <div class="med-label morning-card">
+        <div class="label-header">
+            <span class="sequence-badge">2</span>
+            <span>MORNING</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="20" fill="#FFD54F" stroke="#111" stroke-width="3"/>
+                        <path d="M50,10 L50,22 M50,90 L50,78 M10,50 L22,50 M90,50 L78,50 M22,22 L31,31 M78,78 L69,69 M22,78 L31,69 M78,22 L69,31" stroke="#FFB300" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-en" style="color: #2E7D32;">AFTER FOOD</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 3: AFTERNOON AFTER FOOD -->
+    <div class="med-label afternoon-card">
+        <div class="label-header">
+            <span class="sequence-badge">3</span>
+            <span>AFTERNOON</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="22" fill="#FF7043" stroke="#111" stroke-width="3"/>
+                        <path d="M50,6 L50,20 M50,94 L50,80 M6,50 L20,50 M94,50 L80,50 M19,19 L29,29 M81,81 L71,71 M19,81 L29,71 M81,19 L71,29" stroke="#E65100" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-en" style="color: #2E7D32;">AFTER FOOD</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 4: EVENING 4PM -->
+    <div class="med-label evening-card">
+        <div class="label-header">
+            <span class="sequence-badge">4</span>
+            <span>4:00 PM</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="66" r="24" fill="white" stroke="#111" stroke-width="4"/>
+                        <line x1="50" y1="66" x2="50" y2="48" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="50" y1="66" x2="66" y2="75" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="50" cy="66" r="4" fill="#111"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-en" style="color: #7B1FA2;">AT 4:00 PM</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 5: NIGHT BEFORE FOOD -->
+    <div class="med-label night-card">
+        <div class="label-header">
+            <span class="sequence-badge">5</span>
+            <span>NIGHT</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <path d="M35,20 A32,32 0 1,0 77,62 A26,26 0 1,1 35,20" fill="#FFD54F" stroke="#111" stroke-width="3"/>
+                        <polygon points="68,22 71,28 77,28 72,32 74,38 68,34 62,38 64,32 59,28 65,28" fill="#FFD54F" stroke="#111" stroke-width="1"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-en" style="color: #E65100;">BEFORE FOOD</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 6: NIGHT AFTER FOOD -->
+    <div class="med-label night-card">
+        <div class="label-header">
+            <span class="sequence-badge">6</span>
+            <span>NIGHT</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <path d="M35,20 A32,32 0 1,0 77,62 A26,26 0 1,1 35,20" fill="#FFD54F" stroke="#111" stroke-width="3"/>
+                        <polygon points="68,22 71,28 77,28 72,32 74,38 68,34 62,38 64,32 59,28 65,28" fill="#FFD54F" stroke="#111" stroke-width="1"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-en" style="color: #2E7D32;">AFTER FOOD</div></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ಕನ್ನಡ ಔಷಧಿ ಚೀಟಿಗಳು</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Kavalan', 'Tunga', sans-serif;
+            background-color: #e4e7eb;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        .med-label {
+            width: 440px;
+            border-radius: 20px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+            overflow: hidden;
+            border: 6px solid #111111;
+        }
+        .label-header {
+            padding: 18px;
+            text-align: center;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-bottom: 4px solid #111111;
+        }
+        .sequence-badge {
+            background-color: #ffffff;
+            color: #111111;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 950;
+            border: 3px solid #111111;
+            box-shadow: none;
+            text-shadow: none;
+        }
+        .morning-card { background-color: #FFB300; }
+        .afternoon-card { background-color: #E65100; }
+        .evening-card { background-color: #7B1FA2; }
+        .night-card { background-color: #0D1B2A; }
+        .label-body { padding: 22px; }
+        .instruction-section {
+            border: 5px solid #111111;
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        .icon-container {
+            width: 110px;
+            height: 110px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon { width: 100%; height: 100%; }
+        /* Boosted font-size to 48px for elder readability */
+        .timing-title-kn { font-size: 48px; font-weight: 950; margin: 0; line-height: 1.1; }
+        @media print {
+            body { background-color: #ffffff; padding: 0; }
+            .med-label { page-break-inside: avoid; margin-bottom: 25px; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- CARD 1: MORNING BEFORE FOOD -->
+    <div class="med-label morning-card">
+        <div class="label-header">
+            <span class="sequence-badge">1</span>
+            <span>ಬೆಳಿಗ್ಗೆ</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="20" fill="#FFD54F" stroke="#111" stroke-width="3"/>
+                        <path d="M50,10 L50,22 M50,90 L50,78 M10,50 L22,50 M90,50 L78,50 M22,22 L31,31 M78,78 L69,69 M22,78 L31,69 M78,22 L69,31" stroke="#FFB300" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-kn" style="color: #E65100;">ಊಟಕ್ಕೆ ಮುಂಚೆ</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 2: MORNING AFTER FOOD -->
+    <div class="med-label morning-card">
+        <div class="label-header">
+            <span class="sequence-badge">2</span>
+            <span>ಬೆಳಿಗ್ಗೆ</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="20" fill="#FFD54F" stroke="#111" stroke-width="3"/>
+                        <path d="M50,10 L50,22 M50,90 L50,78 M10,50 L22,50 M90,50 L78,50 M22,22 L31,31 M78,78 L69,69 M22,78 L31,69 M78,22 L69,31" stroke="#FFB300" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-kn" style="color: #2E7D32;">ಊಟದ ನಂತರ</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 3: AFTERNOON AFTER FOOD -->
+    <div class="med-label afternoon-card">
+        <div class="label-header">
+            <span class="sequence-badge">3</span>
+            <span>ಮಧ್ಯಾಹ್ನ</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="22" fill="#FF7043" stroke="#111" stroke-width="3"/>
+                        <path d="M50,6 L50,20 M50,94 L50,80 M6,50 L20,50 M94,50 L80,50 M19,19 L29,29 M81,81 L71,71 M19,81 L29,71 M81,19 L71,29" stroke="#E65100" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-kn" style="color: #2E7D32;">ಊಟದ ನಂತರ</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 4: EVENING 4PM -->
+    <div class="med-label evening-card">
+        <div class="label-header">
+            <span class="sequence-badge">4</span>
+            <span>4:00 PM</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <!-- Upgraded Realistic 4:00 PM Clock Vector with Full Number Ring -->
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <!-- Outer Frame -->
+                        <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#111111" stroke-width="4.5"/>
+                        <!-- Clock Center Pivot Pin -->
+                        <circle cx="50" cy="50" r="2.5" fill="#111111"/>
+                        
+                        <!-- Hour Markers Ring (1 through 12) -->
+                        <text x="50" y="19" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">12</text>
+                        <text x="65" y="25" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">1</text>
+                        <text x="80" y="36" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">2</text>
+                        <text x="84" y="53.5" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">3</text>
+                        <text x="79" y="71" font-size="15" font-weight="900" text-anchor="middle" fill="#ff0000">4</text>
+                        <text x="68" y="85" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">5</text>
+                        <text x="50" y="88" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">6</text>
+                        <text x="33" y="81" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">7</text>
+                        <text x="22" y="69" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">8</text>
+                        <text x="18" y="53.5" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">9</text>
+                        <text x="22" y="36" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">10</text>
+                        <text x="33" y="25" font-size="10" font-weight="900" text-anchor="middle" fill="#111111">11</text>
+                        
+                        <!-- Minute Hand (Pointing strictly to 12 with standard arrowhead) -->
+                        <line x1="50" y1="50" x2="50" y2="24" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+                        <polygon points="50,20 47,25 53,25" fill="#111111"/>
+                        
+                        <!-- Hour Hand (Pointing strictly to 4 with standard arrowhead) -->
+                        <line x1="50" y1="50" x2="66" y2="62" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+                        <polygon points="74,67 66,58 62,64" fill="#111111"></polygon>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-kn" style="color: #7B1FA2;">4:00 PM</div></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- CARD 5: NIGHT BEFORE FOOD -->
+    <div class="med-label night-card">
+        <div class="label-header">
+            <span class="sequence-badge">5</span>
+            <span>ರಾತ್ರಿ</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <path d="M35,20 A32,32 0 1,0 77,62 A26,26 0 1,1 35,20" fill="#FFD54F" stroke="#111" stroke-width="3"/>
+                        <polygon points="68,22 71,28 77,28 72,32 74,38 68,34 62,38 64,32 59,28 65,28" fill="#FFD54F" stroke="#111" stroke-width="1"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-kn" style="color: #E65100;">ಊಟಕ್ಕೆ ಮುಂಚೆ</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 6: NIGHT AFTER FOOD -->
+    <div class="med-label night-card">
+        <div class="label-header">
+            <span class="sequence-badge">6</span>
+            <span>ರಾತ್ರಿ</span>
+        </div>
+        <div class="label-body">
+            <div class="instruction-section">
+                <div class="icon-container">
+                    <svg class="icon" viewBox="0 0 100 100">
+                        <path d="M35,20 A32,32 0 1,0 77,62 A26,26 0 1,1 35,20" fill="#FFD54F" stroke="#111" stroke-width="3"/>
+                        <polygon points="68,22 71,28 77,28 72,32 74,38 68,34 62,38 64,32 59,28 65,28" fill="#FFD54F" stroke="#111" stroke-width="1"/>
+                    </svg>
+                </div>
+                <div class="text-container"><div class="timing-title-kn" style="color: #2E7D32;">ಊಟದ ನಂತರ</div></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
