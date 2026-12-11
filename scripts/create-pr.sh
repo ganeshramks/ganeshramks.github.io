@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-TITLE="${1:?Usage: $0 \"PR Title\" <video1.webm> [video2.webm ...]}"
-shift
+TITLE="${1:?Usage: $0 \"PR Title\" \"PR Summary\" <video1.webm> [video2.webm ...]}"
+SUMMARY="${2:?Usage: $0 \"PR Title\" \"PR Summary\" <video1.webm> [video2.webm ...]}"
+shift 2
 
 if [ "$#" -eq 0 ]; then
   echo "Error: At least one video file is required." >&2
-  echo "Usage: $0 \"PR Title\" <video1.webm> [video2.webm ...]" >&2
+  echo "Usage: $0 \"PR Title\" \"PR Summary\" <video1.webm> [video2.webm ...]" >&2
   exit 1
 fi
 
@@ -41,7 +42,7 @@ gh pr create \
   --title "$TITLE" \
   --body "$(cat <<EOF
 ## Summary
-${TITLE}
+${SUMMARY}
 
 ## UI Verification Videos
 EOF
