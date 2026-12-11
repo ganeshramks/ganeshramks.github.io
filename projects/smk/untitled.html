@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pushup Flappy Bird - Tracking Setup</title>
+  <!-- Load MediaPipe Pose and Camera Utils -->
+  <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+  <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+  <style>
+    body { display: flex; flex-direction: column; align-items: center; font-family: sans-serif; }
+    #video-container { position: relative; width: 640px; height: 480px; }
+    video, canvas { position: absolute; top: 0; left: 0; transform: scaleX(-1); } /* Mirror for natural feel */
+  </style>
+</head>
+<body>
+  <h1>Pushup Tracker</h1>
+  <div id="video-container">
+    <video id="webcam" width="640" height="480" autoplay playsinline></video>
+    <canvas id="output-canvas" width="640" height="480"></canvas>
+  </div>
+  <p>Reference Y-Coordinate: <span id="ref-y">0</span></p>
+
+  <script>
+    const videoElement = document.getElementById('webcam');
+    const canvasElement = document.getElementById('output-canvas');
+    const canvasCtx = canvasElement.getContext('2d');
+    const refYDisplay = document.getElementById('ref-y');
+
+    function onResults(results) {
+      canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+      
+      // Draw the live video frame onto the canvas
+      canvasCtx.drawImage(results.image, 0, 0, canvasElement.width, canvasElement.height);
+
+      if (results.poseLandmarks) {
+        // MediaPipe Landmarks: 0 = Nose, 11 = Left Shoulder, 12 = Right Shoulder
+        const nose = results.poseLandmarks[0];
+        const leftShoulder = results.poseLandmarks[11];
+        const rightShoulder = results.poseLandmarks[12];
+
+        // 1. Calculate shoulder midpoint
+        const shoulderMidpointY = (leftShoulder.y + rightShoulder.y) / 2;
+        const shoulderMidpointX = (leftShoulder.x + rightShoulder.x) / 2;
+
+        // 2. Calculate final reference point (average of nose and shoulder midpoint)
+        const referenceX = (nose.x + shoulderMidpointX) / 2;
+        const referenceY = (nose.y + shoulderMidpointY) / 2;
+
+        // Display the raw Y coordinate (ranges from 0.0 at top to 1.0 at bottom)
+        refYDisplay.innerText = referenceY.toFixed(2);
+
+        // 3. Draw visual anchors for debugging
+        drawCircle(referenceX * canvasElement.width, referenceY * canvasElement.height, 10, 'red'); // Reference point
+        drawCircle(nose.x * canvasElement.width, nose.y * canvasElement.height, 5, 'blue'); // Nose
+      }
+    }
+
+    function drawCircle(x, y, radius, color) {
+      canvasCtx.beginPath();
+      canvasCtx.arc(x, y, radius, 0, 2 * Math.PI);
+      canvasCtx.fillStyle = color;
+      canvasCtx.fill();
+    }
+
+    // Initialize MediaPipe Pose
+    const pose = new Pose({
+      locateFile: (file) => `https://jsdelivr.net{file}`
+    });
+
+    pose.setOptions({
+      modelComplexity: 1,
+      smoothLandmarks: true,
+      minDetectionConfidence: 0.5,
+      minTrackingConfidence: 0.5
+    });
+
+    pose.onResults(onResults);
+
+    // Start the webcam stream
+    const camera = new Camera(videoElement, {
+      onFrame: async () => {
+        await pose.send({image: videoElement});
+      },
+      width: 640,
+      height: 480
+    });
+    camera.start();
+  </script>
+</body>
+</html>

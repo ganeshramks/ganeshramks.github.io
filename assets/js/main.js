@@ -2,7 +2,6 @@ $(document).ready(function(){
 	
 	$("#apple-contact").hide();
 	$("#windows-contact").hide();
-	$("#hangout").show();
 	
 	intro = [];
 	intro[0] = { "content" : "Mapping the World with Cartesian Blocks;", "classname" : "hello0" };
@@ -87,6 +86,19 @@ $(document).ready(function(){
 		$(selector).width('100%').height('100%').attr('src', img_url_prefix + news_papers[i]);
 	}
 
+	//Back to Top Button
+	$(window).scroll(function(){
+		if ($(this).scrollTop() > 300) {
+			$("#back-to-top").fadeIn();
+		} else {
+			$("#back-to-top").fadeOut();
+		}
+	});
+
+	$("#back-to-top").click(function(){
+		$("html, body").animate({ scrollTop: 0 }, 800);
+	});
+
 	//Apple and Windows Contact
 	var apple = navigator.platform.match(/(Mac|iPhone|iPod|iPad)/i)?true:false;
 	var windows = navigator.platform.match(/(Win)/i)?true:false;
@@ -98,22 +110,4 @@ $(document).ready(function(){
 		$("#apple-contact").hide();
 		$("#windows-contact").show();
 	}
-
-	//Hangout Contact
-	
-	$.ajax({
-		url : "https://apis.google.com/js/platform.js",
-		dataType : "script",
-		async : true,
-		success : function(){
-			gapi.hangout.render('hangout-div', {
-				'render' : 'createhangout',
-				'invites' : [{
-					'id' : 'ganeshram997@gmail.com',
-					'invite_type' : 'EMAIL'
-				}]
-			});
-		}
-	});
-
 });
