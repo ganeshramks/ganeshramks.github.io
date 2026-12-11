@@ -195,6 +195,23 @@ a {
     font-family: sans-serif;
     border-radius: 0px;
 }
+.copy-email-btn{
+	font-family: sans-serif;
+	border-radius: 0px;
+	margin-left: 10px;
+	vertical-align: middle;
+}
+.copy-email-badge{
+	display: none;
+	font-family: sans-serif;
+	font-size: 0.6em;
+	color: #fff;
+	background-color: #5cb85c;
+	border-radius: 4px;
+	padding: 4px 10px;
+	margin-left: 10px;
+	vertical-align: middle;
+}
 .contact-info{
 	width: 50%;
 	float: left;

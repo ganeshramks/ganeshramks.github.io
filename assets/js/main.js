@@ -99,6 +99,32 @@ $(document).ready(function(){
 		$("html, body").animate({ scrollTop: 0 }, 800);
 	});
 
+	//Copy Email Button
+	function copyEmailFallback(text) {
+		var temp = document.createElement("textarea");
+		temp.value = text;
+		document.body.appendChild(temp);
+		temp.select();
+		document.execCommand("copy");
+		document.body.removeChild(temp);
+	}
+
+	$("#copy-email").click(function(){
+		var email = "www.ganeshram@gmail.com";
+		var showBadge = function(){
+			$("#copy-email-badge").stop(true, true).fadeIn(200).delay(1500).fadeOut(400);
+		};
+		if (navigator.clipboard && navigator.clipboard.writeText) {
+			navigator.clipboard.writeText(email).then(showBadge, function(){
+				copyEmailFallback(email);
+				showBadge();
+			});
+		} else {
+			copyEmailFallback(email);
+			showBadge();
+		}
+	});
+
 	//Apple and Windows Contact
 	var apple = navigator.platform.match(/(Mac|iPhone|iPod|iPad)/i)?true:false;
 	var windows = navigator.platform.match(/(Win)/i)?true:false;
